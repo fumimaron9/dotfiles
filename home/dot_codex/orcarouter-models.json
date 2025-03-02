@@ -1,0 +1,56 @@
+{
+  "models": [
+    {
+      "slug": "orca/orcacyber-qwen4-35b-a3b",
+      "auto_review_model_override": "deepseek/deepseek-v4.1-flash-1214",
+      "display_name": "OrcaCyber: Qwen4 35B A3B Abliterated / Uncensored",
+      "description": "OrcaRouter",
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        {
+          "effort": "high",
+          "description": "Greater reasoning depth for complex problems"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 1,
+      "base_instructions": "You are Codex, a coding assistant working with the user in a shared workspace.",
+      "support_verbosity": false,
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "context_window": 1048576,
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "orca/orcacyber-ergo-1.0",
+      "auto_review_model_override": "deepseek/deepseek-v4.1-flash-1214",
+      "display_name": "Amazon Ergo 1.0 Cyber Post-Trained",
+      "description": "OrcaRouter",
+      "default_reasoning_level": null,
+      "supported_reasoning_levels": [],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 1,
+      "base_instructions": "You are Codex, a coding assistant working with the user in a shared workspace.",
+      "support_verbosity": false,
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "context_window": 1048576,
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text"
+      ]
+    }
+  ]
+}

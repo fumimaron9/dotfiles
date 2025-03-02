@@ -1,0 +1,4 @@
+interface:
+  display_name: "ドキュメント整理"
+  short_description: "重複や実装とのずれを整理し、移動後の参照と重要な記録を確認する"
+  default_prompt: "$docs-maintenance で README と関連資料の重複を整理し、リンクを確認してください。"

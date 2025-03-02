@@ -1,0 +1,4 @@
+interface:
+  display_name: "作業依頼・引き継ぎ"
+  short_description: "継続担当者や新規担当者に合わせて指示書やSlack依頼文を作成"
+  default_prompt: "$task-handoff を使って担当者への作業依頼文を作成してください。"

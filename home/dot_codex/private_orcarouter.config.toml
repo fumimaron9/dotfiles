@@ -1,0 +1,13 @@
+#approvals_reviewer = "user"
+
+model_provider = "orca"
+model_catalog_json = "orcarouter-models.json"
+
+#model = "orca/orcacyber-qwen4-35b-a3b"
+#model_reasoning_effort = "high"
+
+model = "orca/orcacyber-ergo-1.0"
+model_reasoning_effort = "medium"
+
+[features]
+daemon_auto_start = false
