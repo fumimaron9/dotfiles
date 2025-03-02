@@ -1,0 +1,81 @@
+# https://mise.jdx.dev/registry.html
+
+min_version = '2026.11.12'
+
+[settings]
+experimental = true
+#minimum_release_age = "3d"
+trusted_config_paths = [
+  '~/workspace'
+]
+
+[settings.cargo]
+binstall = true
+
+[tools]
+hk = "latest"
+rust = "latest"
+cargo-binstall = "latest"
+#"cargo:ripgrep" = "latest"
+go = "latest"
+golangci-lint = "latest"
+gofumpt = "latest"
+buf = "latest"
+{{ if ne .chezmoi.os "windows" -}}
+"go:github.com/grafana/mcp-grafana/cmd/mcp-grafana" = "latest"
+{{ end -}}
+java = "latest"
+python = "latest"
+{{ if ne .chezmoi.os "windows" -}}
+"pipx:cisco-ai-mcp-scanner" = { version = "latest", python = "3.13" }
+"pipx:cisco-ai-skill-scanner" = { version = "latest", python = "3.14" }
+"pipx:cisco-ai-a2a-scanner" = { version = "latest", python = "3.13" }
+"pipx:snyk-agent-scan" = "latest"
+"pipx:NVIDIA/skillspector" = { version = "latest", python = "3.13" }
+"pipx:skillevaluator" = { version = "latest", python = "3.13" }
+{{ end -}}
+uv = "latest"
+node = "latest"
+npm = "latest"
+"npm:knip" = "latest"
+"npm:aws-cdk" = "latest"
+"npm:openwiki" = "latest"
+"npm:actions-up" = "latest"
+actionlint = "latest"
+ghalint = "latest"
+zizmor = "latest"
+aube = "latest"
+aws-sam = "latest"
+terraform = "latest"
+tflint = "latest"
+trivy = "latest"
+snyk = "latest"
+osv-scanner = "latest"
+opengrep = "latest"
+cloudflared = "latest"
+argocd = "latest"
+argo-rollouts = "latest"
+kubectl = "latest"
+helm = "latest"
+istioctl = "latest"
+promtool = "latest"
+mimirtool = "latest"
+loki-logcli = "3"
+"aqua:grafana/gcx" = "latest"
+k9s = "latest"
+k6 = "latest"
+
+"aqua:cocogitto/cocogitto" = "latest"
+{{ if ne .chezmoi.os "windows" -}}
+"aqua:aws/session-manager-plugin" = "latest"
+{{ end -}}
+
+jq = "latest"
+yq = "latest"
+fzf = "latest"
+lazygit = "latest"
+ripgrep = "latest"
+betterleaks = "latest"
+trufflehog = "latest"
+lsd = "latest"
+bat = "latest"

@@ -1,0 +1,20 @@
+amends "hk:/Config.pkl"
+
+hooks {
+  ["post-checkout"] {
+    fix = true
+    steps {
+      ["sync-hooks"] {
+        fix = "hk install --mise"
+      }
+    }
+  }
+
+  ["pre-commit"] {
+    steps {
+      ["check-secrets"] {
+        check = "betterleaks git --config .betterleaks.toml --pre-commit --redact --staged --verbose"
+      }
+    }
+  }
+}

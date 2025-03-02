@@ -1,0 +1,38 @@
+name: Workflow lint
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: GitHub Actions static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MISE_ENABLE_TOOLS: actionlint,shellcheck,ghalint,zizmor
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install linters
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+        with:
+          working_directory: .github
+          cache_key_prefix: mise-workflow-lint
+
+      - name: actionlint
+        run: actionlint
+
+      - name: ghalint
+        if: ${{ !cancelled() }}
+        run: ghalint run
+
+      - name: zizmor
+        if: ${{ !cancelled() }}
+        run: zizmor --offline --strict-collection .github/workflows

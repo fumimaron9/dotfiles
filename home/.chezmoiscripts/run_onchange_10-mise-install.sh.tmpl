@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+# mise config hash: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
+
+cd "$HOME"
+
+command -v mise >/dev/null 2>&1 || exit 0
+
+mise install

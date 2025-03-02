@@ -1,0 +1,30 @@
+name: Dotfiles checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Setup scripts and mise config
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MISE_ENABLE_TOOLS: chezmoi,shellcheck
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install validators
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+        with:
+          working_directory: .github
+          cache_key_prefix: mise-dotfiles-check
+
+      - name: Validate setup scripts and mise config
+        run: python3 tests/check_dotfiles.py
