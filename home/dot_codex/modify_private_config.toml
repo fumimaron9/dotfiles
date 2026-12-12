@@ -375,10 +375,10 @@ enabled = true
 
 [desktop]
 ambient-suggestions-enabled = false
-followUpQueueMode = "queue"
 dock-icon-preference = "app-default"
 conversationDetailMode = "STEPS_PROSE"
 open-link-in-target-preference = "external-browser"
+migratedFollowUpQueueToSteer = true
 
 [desktop.open-in-target-preferences]
 global = "ghostty"
